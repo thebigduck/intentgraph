@@ -1,0 +1,44 @@
+{
+  "confidence": 0.9,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": []
+  },
+  "entities": [
+    {
+      "canonical_name": "URGENT",
+      "confidence": 0.92,
+      "entity_type": "priority_level",
+      "id": "ent_priority"
+    },
+    {
+      "canonical_name": "security_incident",
+      "confidence": 0.91,
+      "entity_type": "artifact",
+      "id": "ent_subject"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_priority_change",
+  "intent_type": "priority_change",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.priority"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_set_priority",
+      "object": "ent_subject",
+      "predicate": "SET_PRIORITY"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_priority-change",
+    "speaker": "user"
+  }
+}

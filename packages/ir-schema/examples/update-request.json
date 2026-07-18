@@ -1,0 +1,44 @@
+{
+  "confidence": 0.88,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": []
+  },
+  "entities": [
+    {
+      "canonical_name": "project_timeline",
+      "confidence": 0.9,
+      "entity_type": "artifact",
+      "id": "ent_artifact"
+    },
+    {
+      "canonical_name": "revised_milestones",
+      "confidence": 0.85,
+      "entity_type": "artifact",
+      "id": "ent_content"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_update_request",
+  "intent_type": "update_request",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.update"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_update",
+      "object": "ent_artifact",
+      "predicate": "UPDATE"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_update-request",
+    "speaker": "user"
+  }
+}

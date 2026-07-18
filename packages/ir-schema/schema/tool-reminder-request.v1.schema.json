@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexicor.dev/tool-egress/v1/tool-reminder-request.v1.schema.json",
+  "title": "Lexicor tool egress: reminder_request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "intent_id",
+    "reminder_target_entity",
+    "reminder_topic",
+    "deadline_by"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "lexicor.tool.reminder_request.v1"
+    },
+    "intent_id": { "type": "string", "minLength": 1 },
+    "reminder_target_entity": { "type": ["string", "null"] },
+    "reminder_topic": { "type": ["string", "null"] },
+    "deadline_by": { "type": ["string", "null"] }
+  }
+}

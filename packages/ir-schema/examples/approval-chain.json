@@ -1,0 +1,102 @@
+{
+  "id": "intent_approval_chain_contract_amendment",
+  "intent_type": "approval_chain",
+  "graph_version": "1.0.0",
+  "entities": [
+    {
+      "id": "ent_document",
+      "entity_type": "document",
+      "canonical_name": "contract_amendment",
+      "confidence": 0.92
+    },
+    {
+      "id": "ent_approver_0",
+      "entity_type": "org_unit",
+      "canonical_name": "legal",
+      "confidence": 0.90
+    },
+    {
+      "id": "ent_approver_1",
+      "entity_type": "org_unit",
+      "canonical_name": "compliance",
+      "confidence": 0.89
+    },
+    {
+      "id": "ent_approver_2",
+      "entity_type": "org_unit",
+      "canonical_name": "finance",
+      "confidence": 0.88
+    },
+    {
+      "id": "ent_final_approver",
+      "entity_type": "person",
+      "canonical_name": "vp",
+      "confidence": 0.88
+    }
+  ],
+  "predicates": [
+    {
+      "id": "pred_approve_0",
+      "frame_type": "action",
+      "actor": "ent_approver_0",
+      "predicate": "APPROVE",
+      "object": "ent_document",
+      "certainty": "required"
+    },
+    {
+      "id": "pred_approve_1",
+      "frame_type": "action",
+      "actor": "ent_approver_1",
+      "predicate": "APPROVE",
+      "object": "ent_document",
+      "certainty": "required"
+    },
+    {
+      "id": "pred_approve_2",
+      "frame_type": "action",
+      "actor": "ent_approver_2",
+      "predicate": "APPROVE",
+      "object": "ent_document",
+      "certainty": "required"
+    },
+    {
+      "id": "pred_authorize",
+      "frame_type": "action",
+      "actor": "ent_final_approver",
+      "predicate": "AUTHORIZE",
+      "object": "ent_document",
+      "certainty": "conditional"
+    }
+  ],
+  "constraints": {
+    "temporal": [],
+    "logical": [
+      {
+        "kind": "must_all_hold_before",
+        "target": "pred_approve_1",
+        "members": ["pred_approve_0"]
+      },
+      {
+        "kind": "must_all_hold_before",
+        "target": "pred_approve_2",
+        "members": ["pred_approve_0", "pred_approve_1"]
+      },
+      {
+        "kind": "must_all_hold_before",
+        "target": "pred_authorize",
+        "members": ["pred_approve_0", "pred_approve_1", "pred_approve_2"]
+      }
+    ],
+    "ambiguity": [],
+    "risk_flags": []
+  },
+  "output_preferences": {
+    "target_schema": "workflow.approval_chain",
+    "fidelity_mode": "semantic_lossless"
+  },
+  "provenance": {
+    "source_message_id": "ingress_english",
+    "speaker": "user"
+  },
+  "confidence": 0.89
+}

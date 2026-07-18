@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexicor.dev/intent-graph/v1/provenance-record.schema.json",
+  "title": "ProvenanceRecord",
+  "description": "Standalone document for provenance attached to IntentGraph roots, entities, or predicate frames. Mirrors intent-graph.schema.json#/$defs/provenance_record.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_message_id": { "type": "string" },
+    "speaker": { "type": "string" },
+    "pipeline_stage": { "type": "string" },
+    "observed_at": { "type": "string", "format": "date-time" }
+  }
+}

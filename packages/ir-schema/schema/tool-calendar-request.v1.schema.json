@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexicor.dev/tool-egress/v1/tool-calendar-request.v1.schema.json",
+  "title": "Lexicor tool egress: calendar_request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "intent_id",
+    "followup_target_entity",
+    "scheduled_for",
+    "precondition_predicate_ids"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "lexicor.tool.calendar_request.v1"
+    },
+    "intent_id": { "type": "string", "minLength": 1 },
+    "followup_target_entity": { "type": ["string", "null"] },
+    "scheduled_for": { "type": ["string", "null"] },
+    "precondition_predicate_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

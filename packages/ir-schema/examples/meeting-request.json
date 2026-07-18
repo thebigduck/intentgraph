@@ -1,0 +1,50 @@
+{
+  "confidence": 0.88,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "scheduled_for",
+        "target": "pred_schedule",
+        "value": "THURSDAY"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "vendor",
+      "confidence": 0.9,
+      "entity_type": "party",
+      "id": "ent_party"
+    },
+    {
+      "canonical_name": "contract",
+      "confidence": 0.85,
+      "entity_type": "artifact",
+      "id": "ent_topic"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_meeting_request",
+  "intent_type": "meeting_request",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "calendar.meeting"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_schedule",
+      "object": "ent_party",
+      "predicate": "SCHEDULE"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_meeting-request",
+    "speaker": "user"
+  }
+}

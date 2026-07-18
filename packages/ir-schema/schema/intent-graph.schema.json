@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexicor.dev/intent-graph/v1/intent-graph.schema.json",
+  "title": "IntentGraph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "intent_type", "entities", "predicates", "constraints", "graph_version"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "intent_type": { "type": "string", "minLength": 1 },
+    "entities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity_ref" }
+    },
+    "predicates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/predicate_frame" }
+    },
+    "constraints": { "$ref": "#/$defs/constraint_set" },
+    "context_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "output_preferences": { "$ref": "#/$defs/output_preferences" },
+    "provenance": { "$ref": "#/$defs/provenance_record" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "graph_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  },
+  "$defs": {
+    "provenance_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_message_id": { "type": "string" },
+        "speaker": { "type": "string" },
+        "pipeline_stage": { "type": "string" },
+        "observed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "output_preferences": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "target_schema": { "type": "string" },
+        "target_language": { "type": "string" },
+        "fidelity_mode": {
+          "type": "string",
+          "enum": ["strict", "semantic_lossless", "semantic_compact", "semantic_lossy", "intent_only"]
+        }
+      }
+    },
+    "semantic_atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "namespace", "canonical_value"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "namespace": { "type": "string" },
+        "canonical_value": { "type": "string" },
+        "label": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "provenance": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "entity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "entity_type", "canonical_name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "entity_type": { "type": "string" },
+        "canonical_name": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "attributes": { "type": "object", "additionalProperties": true },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "provenance": { "$ref": "#/$defs/provenance_record" }
+      }
+    },
+    "predicate_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "frame_type", "predicate"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "frame_type": { "type": "string" },
+        "actor": { "type": "string" },
+        "predicate": { "type": "string" },
+        "object": { "type": "string" },
+        "modifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/semantic_atom" }
+        },
+        "polarity": { "type": "string" },
+        "certainty": { "type": "string" },
+        "tense": { "type": "string" },
+        "scope": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance_record" }
+      }
+    },
+    "constraint_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temporal": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/temporal_constraint" }
+        },
+        "logical": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/logical_constraint" }
+        },
+        "causal": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/causal_constraint" }
+        },
+        "dependency": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dependency_constraint" }
+        },
+        "ambiguity": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ambiguity_marker" }
+        },
+        "risk_flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "fidelity_requirements": { "type": "string" }
+      }
+    },
+    "ambiguity_marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string" },
+        "target": { "type": "string" }
+      }
+    },
+    "temporal_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["deadline_by", "not_before", "on_event", "recurrence", "scheduled_for"]
+        },
+        "lhs": { "type": "string" },
+        "rhs": { "type": "string" },
+        "value": { "type": "string" },
+        "target": { "type": "string" }
+      }
+    },
+    "logical_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["any_one_holds_before", "conditional_trigger", "must_all_hold_before"]
+        },
+        "target": { "type": "string" },
+        "members": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "causal_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cause", "effect"],
+      "properties": {
+        "cause": { "type": "string", "description": "Predicate or entity ID of the cause" },
+        "effect": { "type": "string", "description": "Predicate or entity ID of the effect" },
+        "kind": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "dependency_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "target"],
+      "properties": {
+        "source": { "type": "string", "description": "ID of the depended-on node" },
+        "target": { "type": "string", "description": "ID of the dependent node" },
+        "kind": { "type": "string" },
+        "members": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

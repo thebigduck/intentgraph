@@ -1,0 +1,92 @@
+{
+  "id": "intent_244",
+  "intent_type": "conditional_request",
+  "graph_version": "1.0.0",
+  "entities": [
+    {
+      "id": "ent_vendor",
+      "entity_type": "party",
+      "canonical_name": "vendor",
+      "aliases": ["supplier"],
+      "confidence": 0.96
+    },
+    {
+      "id": "ent_legal",
+      "entity_type": "org_unit",
+      "canonical_name": "legal",
+      "attributes": { "role": "approver" },
+      "confidence": 0.94
+    },
+    {
+      "id": "ent_procurement",
+      "entity_type": "org_unit",
+      "canonical_name": "procurement",
+      "confidence": 0.93
+    },
+    {
+      "id": "ent_draft",
+      "entity_type": "document",
+      "canonical_name": "draft",
+      "confidence": 0.91
+    },
+    {
+      "id": "ent_budget_ceiling",
+      "entity_type": "budget_object",
+      "canonical_name": "budget_ceiling",
+      "confidence": 0.9
+    }
+  ],
+  "predicates": [
+    {
+      "id": "pred_legal_approve_draft",
+      "frame_type": "action",
+      "actor": "ent_legal",
+      "predicate": "APPROVE",
+      "object": "ent_draft",
+      "certainty": "asserted"
+    },
+    {
+      "id": "pred_procurement_confirm_budget",
+      "frame_type": "action",
+      "actor": "ent_procurement",
+      "predicate": "CONFIRM",
+      "object": "ent_budget_ceiling",
+      "certainty": "asserted"
+    },
+    {
+      "id": "pred_schedule_followup",
+      "frame_type": "action",
+      "actor": "system",
+      "predicate": "SCHEDULE_FOLLOWUP",
+      "object": "ent_vendor",
+      "certainty": "requested"
+    }
+  ],
+  "constraints": {
+    "temporal": [
+      {
+        "kind": "scheduled_for",
+        "value": "NEXT_TUESDAY",
+        "target": "pred_schedule_followup"
+      }
+    ],
+    "logical": [
+      {
+        "kind": "must_all_hold_before",
+        "target": "pred_schedule_followup",
+        "members": ["pred_legal_approve_draft", "pred_procurement_confirm_budget"]
+      }
+    ],
+    "ambiguity": [],
+    "risk_flags": []
+  },
+  "output_preferences": {
+    "target_schema": "calendar.request",
+    "fidelity_mode": "semantic_lossless"
+  },
+  "provenance": {
+    "source_message_id": "msg_12",
+    "speaker": "user"
+  },
+  "confidence": 0.92
+}

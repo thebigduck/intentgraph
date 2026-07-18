@@ -1,0 +1,50 @@
+{
+  "confidence": 0.91,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "deadline_by",
+        "target": "pred_remind",
+        "value": "FRIDAY"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "submit_the_quarterly_report",
+      "confidence": 0.88,
+      "entity_type": "artifact",
+      "id": "ent_task_topic"
+    },
+    {
+      "canonical_name": "team",
+      "confidence": 0.9,
+      "entity_type": "party",
+      "id": "ent_team"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "intent_example_reminder",
+  "intent_type": "reminder_request",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.reminder"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_remind",
+      "object": "ent_team",
+      "predicate": "REMIND"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_reminder",
+    "speaker": "user"
+  }
+}

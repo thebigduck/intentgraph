@@ -1,0 +1,44 @@
+{
+  "confidence": 0.84,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "recurrence",
+        "target": "pred_task",
+        "value": "MONDAY"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "remind_the_team_to_update_the_sprint_board",
+      "confidence": 0.85,
+      "entity_type": "artifact",
+      "id": "ent_task"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_recurring_task",
+  "intent_type": "recurring_task",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.recurring"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_task",
+      "object": "ent_task",
+      "predicate": "REMIND"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_recurring-task",
+    "speaker": "user"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "ontology_id": "lexicor.core.v1",
+  "description": "Bootstrap vocabulary for MVP IntentGraph examples, ingress templates, and symbol-table predicates. Extend deliberately; breaking changes require a new ontology_id.",
+  "entity_types": [
+    "artifact",
+    "budget_object",
+    "document",
+    "event",
+    "location",
+    "org_unit",
+    "party",
+    "person",
+    "system",
+    "time_window"
+  ],
+  "intent_types": [
+    "conditional_request",
+    "delegation_request",
+    "escalation_request",
+    "notification_request",
+    "reminder_request"
+  ],
+  "predicate_symbols": [
+    "APPROVE",
+    "CANCEL",
+    "CONFIRM",
+    "DELEGATE",
+    "ESCALATE",
+    "NOTIFY",
+    "REMIND",
+    "REQUEST_APPROVAL",
+    "SCHEDULE_FOLLOWUP"
+  ],
+  "temporal_constraint_kinds": ["deadline_by", "not_before", "recurrence", "scheduled_for"],
+  "logical_constraint_kinds": ["any_one_holds_before", "must_all_hold_before"],
+  "namespace_prefixes": [
+    "core.action",
+    "core.constraint",
+    "core.entity",
+    "core.output",
+    "core.time",
+    "domain."
+  ]
+}

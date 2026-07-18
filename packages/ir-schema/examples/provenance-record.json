@@ -1,0 +1,5 @@
+{
+  "pipeline_stage": "ingress",
+  "source_message_id": "msg_example_prov",
+  "speaker": "user"
+}

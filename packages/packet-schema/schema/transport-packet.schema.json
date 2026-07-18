@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexicor.dev/transport-packet/v1/transport-packet.schema.json",
+  "title": "TransportPacket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_version",
+    "ir_version",
+    "codec_name",
+    "codec_version",
+    "render_strategy",
+    "symbol_table_version",
+    "payload",
+    "payload_mode",
+    "fidelity_class",
+    "trust",
+    "checks",
+    "provenance"
+  ],
+  "properties": {
+    "packet_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "ir_version": { "type": "string" },
+    "codec_name": {
+      "type": "string",
+      "enum": ["lexicor-line-v1", "lexicor-line-v2"]
+    },
+    "codec_version": { "type": "string" },
+    "render_strategy": {
+      "type": "string",
+      "enum": ["ascii_compact", "han_controlled", "indexed_tuple", "json_dsl"]
+    },
+    "symbol_table_version": { "type": "string" },
+    "payload": { "type": "string" },
+    "payload_mode": {
+      "type": "string",
+      "enum": [
+        "semantic_transport",
+        "semantic_transport_scaffolded",
+        "compact_only",
+        "execution_ready",
+        "display_only",
+        "debug_roundtrip"
+      ]
+    },
+    "fidelity_class": {
+      "type": "string",
+      "enum": [
+        "strict",
+        "semantic_lossless",
+        "semantic_compact",
+        "semantic_lossy",
+        "intent_only"
+      ]
+    },
+    "trust": {
+      "type": "object",
+      "properties": {
+        "source_agent": { "type": "string" },
+        "signed": { "type": "boolean" },
+        "policy_validated": { "type": "boolean" },
+        "signature": { "type": "string" },
+        "algorithm": {
+          "type": "string",
+          "enum": ["hmac-sha256", "ecdsa-p256"]
+        },
+        "key_id": { "type": "string" },
+        "encryption": {
+          "type": "object",
+          "properties": {
+            "encrypted": { "type": "boolean" },
+            "algorithm": {
+              "type": "string",
+              "enum": ["aes-256-gcm"]
+            },
+            "kid": { "type": "string" },
+            "iv": { "type": "string" },
+            "tag": { "type": "string" }
+          },
+          "required": ["encrypted", "algorithm"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "checks": { "type": "object", "additionalProperties": true },
+    "provenance": { "type": "object", "additionalProperties": true },
+    "scaffold_gloss": { "type": "string" },
+    "session": {
+      "type": "object",
+      "description": "Optional session block from a negotiated contract (ADR-0028).",
+      "properties": {
+        "session_id": { "type": "string" },
+        "fidelity_tier": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "payload_kind": {
+          "type": "string",
+          "enum": ["full_graph", "delta"]
+        },
+        "delta_sequence": { "type": ["integer", "null"] }
+      },
+      "required": ["session_id", "fidelity_tier", "payload_kind"],
+      "additionalProperties": false
+    }
+  }
+}

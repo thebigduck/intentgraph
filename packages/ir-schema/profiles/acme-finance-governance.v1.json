@@ -1,0 +1,50 @@
+{
+  "profile_id": "acme-finance-governance",
+  "profile_version": "1.0.0",
+  "description": "Demo finance/governance profile for approval, reminders, scheduling, and conditional notifications.",
+  "ir_version": "1.0.0",
+  "symbol_table": "core-sym-2",
+  "intent_types": [
+    "approval_chain",
+    "conditional_request",
+    "conditional_notification",
+    "reminder_request",
+    "schedule_followup"
+  ],
+  "entity_types": [
+    "artifact",
+    "budget_object",
+    "document",
+    "event",
+    "org_unit",
+    "party",
+    "person",
+    "role",
+    "system",
+    "team",
+    "vendor"
+  ],
+  "frame_types": ["action"],
+  "predicates": [
+    "APPROVE",
+    "AUTHORIZE",
+    "CONFIRM",
+    "NOTIFY",
+    "REMIND",
+    "REQUEST_APPROVAL",
+    "SCHEDULE_FOLLOWUP"
+  ],
+  "temporal_kinds": ["deadline_by", "on_event", "scheduled_for"],
+  "logical_kinds": [
+    "conditional_trigger",
+    "must_all_hold_before"
+  ],
+  "required_fields": ["confidence"],
+  "tool_targets": ["calendar_request.v1", "reminder_request.v1"],
+  "sample_graphs": [
+    "packages/ir-schema/examples/schedule-followup.json",
+    "packages/ir-schema/examples/reminder-request.json",
+    "packages/ir-schema/examples/approval-chain.json",
+    "packages/ir-schema/examples/conditional-notification.json"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "intent_information_request_from_english",
+  "intent_type": "information_request",
+  "graph_version": "1.0.0",
+  "entities": [
+    {
+      "id": "ent_recipient",
+      "entity_type": "party",
+      "canonical_name": "me",
+      "confidence": 0.9
+    },
+    {
+      "id": "ent_artifact",
+      "entity_type": "artifact",
+      "canonical_name": "report",
+      "confidence": 0.89
+    },
+    {
+      "id": "ent_subject",
+      "entity_type": "artifact",
+      "canonical_name": "the_q4_compliance_audit",
+      "confidence": 0.85
+    }
+  ],
+  "predicates": [
+    {
+      "id": "pred_send",
+      "frame_type": "action",
+      "actor": "system",
+      "predicate": "SEND",
+      "object": "ent_artifact",
+      "certainty": "requested"
+    }
+  ],
+  "constraints": {
+    "temporal": [],
+    "logical": [],
+    "ambiguity": [],
+    "risk_flags": []
+  },
+  "output_preferences": {
+    "target_schema": "task.information_delivery",
+    "fidelity_mode": "semantic_lossless"
+  },
+  "provenance": {
+    "source_message_id": "ingress_english",
+    "speaker": "user"
+  },
+  "confidence": 0.87
+}

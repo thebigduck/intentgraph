@@ -1,0 +1,33 @@
+{
+  "symbol_table_version": "core-sym-1",
+  "codec_version": "0.2.0",
+  "supported_ir_versions": ["1.0.0"],
+  "supported_codec_names": ["lexicor-line-v1"],
+  "line_markers_ascii": {
+    "graph": "G",
+    "entity": "E",
+    "pred": "P",
+    "temporal": "T",
+    "logical": "L"
+  },
+  "line_markers_han": {
+    "graph": "图",
+    "entity": "体",
+    "pred": "谓",
+    "temporal": "时",
+    "logical": "逻"
+  },
+  "predicates": {
+    "APPROVE": { "han": "批" },
+    "AUTHORIZE": { "han": "权" },
+    "CANCEL": { "han": "消" },
+    "CONFIRM": { "han": "确", "synonyms": ["ACKNOWLEDGE"] },
+    "DELEGATE": { "han": "委" },
+    "ESCALATE": { "han": "升" },
+    "NOTIFY": { "han": "通" },
+    "REMIND": { "han": "提" },
+    "REQUEST_APPROVAL": { "han": "审", "synonyms": ["REQUEST"] },
+    "SCHEDULE_FOLLOWUP": { "han": "排" }
+  },
+  "reject_unknown_symbol_table": true
+}

@@ -1,0 +1,85 @@
+{
+  "id": "intent_incident_escalation",
+  "intent_type": "incident_response",
+  "graph_version": "1.0.0",
+  "confidence": 0.94,
+  "entities": [
+    {
+      "id": "ent_incident",
+      "entity_type": "ticket",
+      "canonical_name": "INC-2024-001",
+      "confidence": 0.98
+    },
+    {
+      "id": "ent_security_team",
+      "entity_type": "org_unit",
+      "canonical_name": "security_team",
+      "confidence": 0.95
+    },
+    {
+      "id": "ent_audit_log",
+      "entity_type": "document",
+      "canonical_name": "audit_log_bundle",
+      "confidence": 0.92
+    },
+    {
+      "id": "ent_ciso",
+      "entity_type": "party",
+      "canonical_name": "ciso",
+      "confidence": 0.97
+    }
+  ],
+  "predicates": [
+    {
+      "id": "pred_escalate",
+      "frame_type": "action",
+      "actor": "system",
+      "predicate": "ESCALATE",
+      "object": "ent_security_team",
+      "certainty": "requested"
+    },
+    {
+      "id": "pred_generate_bundle",
+      "frame_type": "action",
+      "actor": "system",
+      "predicate": "SEND",
+      "object": "ent_audit_log",
+      "certainty": "requested"
+    },
+    {
+      "id": "pred_notify_ciso",
+      "frame_type": "action",
+      "actor": "system",
+      "predicate": "NOTIFY",
+      "object": "ent_ciso",
+      "certainty": "requested"
+    }
+  ],
+  "constraints": {
+    "temporal": [
+      {
+        "kind": "deadline_by",
+        "value": "WITHIN_2H",
+        "target": "pred_escalate"
+      }
+    ],
+    "logical": [
+      {
+        "kind": "must_all_hold_before",
+        "target": "pred_notify_ciso",
+        "members": [
+          "pred_escalate",
+          "pred_generate_bundle"
+        ]
+      }
+    ]
+  },
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "incident.response"
+  },
+  "provenance": {
+    "source_message_id": "inc_escalation_demo",
+    "speaker": "system"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "confidence": 0.87,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "deadline_by",
+        "target": "pred_extend",
+        "value": "FRIDAY"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "budget_review",
+      "confidence": 0.9,
+      "entity_type": "artifact",
+      "id": "ent_subject"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_deadline_extension",
+  "intent_type": "deadline_extension",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.deadline_extension"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_extend",
+      "object": "ent_subject",
+      "predicate": "EXTEND_DEADLINE"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_deadline-extension",
+    "speaker": "user"
+  }
+}

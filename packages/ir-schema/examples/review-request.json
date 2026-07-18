@@ -1,0 +1,44 @@
+{
+  "confidence": 0.89,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "deadline_by",
+        "target": "pred_review",
+        "value": "FRIDAY"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "quarterly_report",
+      "confidence": 0.91,
+      "entity_type": "artifact",
+      "id": "ent_artifact"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_review_request",
+  "intent_type": "review_request",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.review"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_review",
+      "object": "ent_artifact",
+      "predicate": "REVIEW"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_review-request",
+    "speaker": "user"
+  }
+}

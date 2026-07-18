@@ -1,0 +1,38 @@
+{
+  "confidence": 0.9,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": []
+  },
+  "entities": [
+    {
+      "canonical_name": "compliance_report",
+      "confidence": 0.91,
+      "entity_type": "artifact",
+      "id": "ent_artifact"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_acknowledgment_request",
+  "intent_type": "acknowledgment_request",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "task.acknowledgment"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "requested",
+      "frame_type": "action",
+      "id": "pred_acknowledge",
+      "object": "ent_artifact",
+      "predicate": "ACKNOWLEDGE"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_acknowledgment-request",
+    "speaker": "user"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "confidence": 0.84,
+  "constraints": {
+    "ambiguity": [],
+    "logical": [],
+    "risk_flags": [],
+    "temporal": [
+      {
+        "kind": "on_event",
+        "target": "pred_notify",
+        "value": "the_deployment_completes"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "canonical_name": "the_deployment_completes",
+      "confidence": 0.85,
+      "entity_type": "event",
+      "id": "ent_event"
+    },
+    {
+      "canonical_name": "me",
+      "confidence": 0.9,
+      "entity_type": "party",
+      "id": "ent_recipient"
+    }
+  ],
+  "graph_version": "1.0.0",
+  "id": "example_conditional_notification",
+  "intent_type": "conditional_notification",
+  "output_preferences": {
+    "fidelity_mode": "semantic_lossless",
+    "target_schema": "notification.conditional"
+  },
+  "predicates": [
+    {
+      "actor": "system",
+      "certainty": "conditional",
+      "frame_type": "action",
+      "id": "pred_notify",
+      "object": "ent_recipient",
+      "predicate": "NOTIFY"
+    }
+  ],
+  "provenance": {
+    "source_message_id": "example_conditional-notification",
+    "speaker": "user"
+  }
+}
